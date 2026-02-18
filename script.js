@@ -15,7 +15,6 @@ const CURSED_INSULTS = [
     "MUJI! YOU DIED AGAIN. ABSOLUTE DISGRACE.",
     "RADI KO CHORO! YOUR ANCESTORS ARE ASHAMED.",
     "THUKKA! PATHETIC BITCH. STAY OUT OF THE PIT.",
-    "KHALASI SARRRKO GAMEPLAY! YOU PLAY LIKE AN INFANT.",
     "BORN A FAILURE, DIED A COWARD.",
     "GEDA JASTO GAMEPLAY! YOUR MOTHER SHOULD HAVE SWALLOWED YOU",
     "GUTLESS WORM. DON'T COME BACK.",
@@ -135,5 +134,6 @@ document.querySelectorAll('.d-btn').forEach(b => {
         if(d !== opp[dir]) nextDir = d; 
     };
 });
+
 
 document.getElementById("start-btn").onclick = init;
