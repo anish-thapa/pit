@@ -1,0 +1,116 @@
+:root {
+    --neon: #00f2ff;
+    --danger: #ff003c;
+    --gold: #ffcc00;
+    --dark: #050608;
+    --glass: rgba(10, 15, 25, 0.9);
+}
+
+/* Force Scrollbar Removal */
+* { 
+    box-sizing: border-box; 
+    touch-action: none; 
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+*::-webkit-scrollbar { display: none; }
+
+body {
+    margin: 0; background: var(--dark);
+    color: var(--neon); font-family: 'Share Tech Mono', monospace;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+    overflow: hidden; 
+}
+
+/* UI Overlays */
+.scanlines { position: fixed; inset: 0; z-index: 100; pointer-events: none; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3) 50%); background-size: 100% 4px; }
+.vignette { position: fixed; inset: 0; z-index: 101; pointer-events: none; background: radial-gradient(circle, transparent 40%, black 150%); }
+.blood-glitch { position: fixed; inset: 0; z-index: 100; pointer-events: none; background: rgba(255, 0, 60, 0.25); opacity: 0; transition: opacity 0.3s; }
+
+.app-shell {
+    width: 100%; max-width: 420px; padding: 10px;
+    display: flex; flex-direction: column; gap: 12px; z-index: 102;
+}
+
+/* HUD */
+.game-hud { display: flex; justify-content: space-between; }
+.hud-module {
+    background: var(--glass); padding: 10px 15px;
+    border-left: 3px solid var(--neon); backdrop-filter: blur(10px);
+    min-width: 140px; transition: all 0.5s;
+}
+.hud-module .label { font-size: 0.6rem; display: block; opacity: 0.7; letter-spacing: 1px; }
+.hud-module .value { font-family: 'Orbitron'; font-size: 1.1rem; color: #fff; }
+
+/* Stage */
+.stage-container { position: relative; border: 1px solid rgba(0, 242, 255, 0.3); background: #000; overflow: hidden; }
+canvas { display: block; width: 100%; height: auto; }
+
+/* Modal */
+.glass-modal {
+    position: absolute; inset: 0; background: rgba(0, 0, 0, 0.98);
+    z-index: 10; display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+.modal-content { 
+    width: 100%; padding: 15px;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.status-title { 
+    font-family: 'Orbitron'; font-size: 1.6rem; margin: 0; color: #fff;
+    text-shadow: 2px 2px var(--danger); text-align: center; line-height: 1.1;
+}
+
+.toxic-msg { 
+    color: #fff; font-size: 0.9rem; margin: 15px 0; 
+    min-height: 60px; height: auto; width: 90%; 
+    font-weight: bold; text-transform: uppercase; line-height: 1.4;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+.instruction-box {
+    text-align: left; background: rgba(255, 255, 255, 0.03);
+    padding: 12px; font-size: 0.75rem; border: 1px solid #222; margin-bottom: 20px;
+    color: #aaa; width: 100%; line-height: 1.4;
+}
+.instruction-box b { color: var(--neon); }
+
+.settings-row { margin-bottom:20px; font-size:0.8rem; }
+select { background:#000; color:var(--neon); border:1px solid var(--neon); padding:5px; font-family:inherit; }
+
+.cyber-button {
+    width: 100%; padding: 16px; border: none; background: var(--neon);
+    color: black; font-family: 'Orbitron'; font-weight: bold; cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+
+/* Centered 3x2 Grid D-Pad */
+.mobile-pad {
+    display: grid; grid-template-columns: repeat(3, 75px); grid-template-rows: repeat(2, 75px);
+    gap: 12px; justify-content: center; margin-top: 10px;
+}
+.d-btn {
+    width: 75px; height: 75px; background: var(--glass);
+    border: 2px solid rgba(0, 242, 255, 0.2); color: var(--neon);
+    border-radius: 12px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.5);
+}
+.d-btn:active { background: var(--neon); color: #000; transform: translateY(4px); }
+
+.up { grid-column: 2; grid-row: 1; }
+.left { grid-column: 1; grid-row: 2; }
+.down { grid-column: 2; grid-row: 2; }
+.right { grid-column: 3; grid-row: 2; }
+
+/* Win State Classes */
+.win-active { --neon: var(--gold); }
+.win-active .hud-module { border-left-color: var(--gold); box-shadow: 0 0 20px var(--gold); }
+.win-active .status-title { color: var(--gold); text-shadow: 0 0 15px var(--gold); }
+
+.shake { animation: shake-stage 0.3s; }
+@keyframes shake-stage { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(6px, 6px); } 50% { transform: translate(-6px, -6px); } }
+
+@media (min-width: 768px) { .mobile-pad { display: none; } }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>THE PIT: DATA RECOVERY EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="1.jpg" type="image/x-icon">
+</head>
+<body>
+    <!-- Atmospheric Overlays -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="blood-glitch" id="blood"></div>
+
+    <div class="app-shell">
+        <header class="game-hud">
+            <div class="hud-module">
+                <span class="label">DATA RECOVERED</span>
+                <span class="value" id="percent-display">0%</span>
+            </div>
+            <div class="hud-module">
+                <span class="label">PULSE</span>
+                <span class="value" id="status-tag">STEADY</span>
+            </div>
+        </header>
+
+        <main class="stage-container">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Terminal Overlay -->
+            <div id="overlay" class="glass-modal">
+                <div class="modal-content">
+                    <h1 id="status-title" class="status-title">READY TO FAIL?</h1>
+                    <p id="death-msg" class="toxic-msg">TRY NOT TO BE A DISGRACE THIS TIME.</p>
+                    
+                    <div class="instruction-box">
+                        <b>[MISSION]:</b><br>
+                        - RECOVER ALL NODES TO REACH <b>100%</b>.<br>
+                        - USE <b>WASD</b> OR <b>D-PAD</b> TO STEER.<br>
+                        - <b>WARNING:</b> HIT A WALL AND YOU DIE LIKE A BITCH.
+                    </div>
+
+                    <div class="settings-row">
+                        DIFFICULTY:
+                        <select id="diff-select">
+                            <option value="150" data-pts="25">BABY (25 BITS)</option>
+                            <option value="100" selected data-pts="35">MAN (35 BITS)</option>
+                            <option value="60" data-pts="60">GOD (60 BITS)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="start-btn" class="cyber-button">START_MISSION</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Professional Centered D-Pad -->
+        <nav class="mobile-pad">
+            <button class="d-btn up" data-dir="UP">▲</button>
+            <button class="d-btn left" data-dir="LEFT">◀</button>
+            <button class="d-btn down" data-dir="DOWN">▼</button>
+            <button class="d-btn right" data-dir="RIGHT">▶</button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
